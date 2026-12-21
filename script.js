@@ -32,20 +32,20 @@
   let micRaf = null;
 
   /* ---------------- OFFICIAL YOUTUBE AUDIO (like JENNIE - Ruby) ---------------- */
-  const TRACK_START_SEC = 16;
+  const TRACK_START_SEC = 14;
 
   window.onYouTubeIframeAPIReady = function () {
     ytPlayer = new YT.Player("yt-player", {
       height: "1",
       width: "1",
-      videoId: "JSFG-IE8n_c",
+      videoId: "seARsMwjbEU",
       playerVars: {
         autoplay: 1,
         mute: 1,
         start: TRACK_START_SEC,
         controls: 0,
         loop: 1,
-        playlist: "JSFG-IE8n_c",
+        playlist: "seARsMwjbEU",
         playsinline: 1,
         modestbranding: 1
       },
@@ -287,7 +287,7 @@
     btn.addEventListener("click", () => {
       if (btn.dataset.answer === "correct") {
         btn.classList.add("success");
-        quizHint.textContent = "Chuẩn Rubies. Đang mở...";
+        quizHint.textContent = "Chính xác rồi, đang mở thiệp...";
         playJennieTrack();
         setTimeout(() => {
           step1.classList.remove("active");
@@ -297,7 +297,7 @@
         btn.classList.remove("shake");
         void btn.offsetWidth;
         btn.classList.add("shake");
-        quizHint.textContent = "Sai nhẹ rồi, tên màu đỏ chủ đạo của trang này luôn.";
+        quizHint.textContent = "Chưa đúng rồi, gợi ý là tên màu đỏ chủ đạo của trang này nhé.";
       }
     });
   });
@@ -329,7 +329,7 @@
     if (candlesBlown) return;
     candlesBlown = true;
     stopMic();
-    micStatus.textContent = "Xong rồi...";
+    micStatus.textContent = "Chúc điều ước của Vũ sớm thành hiện thực.";
 
     candles.forEach((candle, idx) => {
       setTimeout(() => {
@@ -358,12 +358,12 @@
 
   micBtn.addEventListener("click", async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      micStatus.textContent = "Trình duyệt này không hỗ trợ micro, bấm nút Thổi nến nhé.";
+      micStatus.textContent = "Nếu điện thoại không mở được micro, Vũ bấm nút Thổi nến bên cạnh nhé.";
       return;
     }
 
     try {
-      micStatus.textContent = "Đã bật micro. Thổi nhẹ vào điện thoại nha...";
+      micStatus.textContent = "Đã bật micro, Vũ thổi nhẹ vào điện thoại nhé.";
       micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       const audioCtx = new AudioCtx();
@@ -397,7 +397,7 @@
 
       detectBlow();
     } catch {
-      micStatus.textContent = "Không mở được micro, bấm nút Thổi nến bên cạnh nhé.";
+      micStatus.textContent = "Nếu điện thoại không mở được micro, Vũ bấm nút Thổi nến bên cạnh nhé.";
     }
   });
 
