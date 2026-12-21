@@ -372,6 +372,7 @@
 
     setTimeout(() => {
       launchCelebration();
+      playJennieTrack();
       step2.classList.remove("active");
       step3.classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -391,33 +392,72 @@
 
   micBtn.addEventListener("click", async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      micStatus.textContent = "Nếu điện thoại không mở được micro, Vũ bấm nút Thổi nến bên cạnh nhé.";
+      micStatus.textContent = "Trình duyệt trong app không hỗ trợ micro, Vũ bấm nút Thổi nến bên cạnh nhé.";
+      return;
+    }
+
+    // Create AudioContext synchronously inside user gesture for iOS Safari
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    try {
+      audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    } catch {
+      micStatus.textContent = "Không mở được micro, Vũ bấm nút Thổi nến bên cạnh nhé.";
       return;
     }
 
     try {
-      micStatus.textContent = "Đã bật micro, Vũ thổi nhẹ vào điện thoại nhé.";
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const audioCtx = new AudioCtx();
+      micStatus.textContent = "Đang xin quyền micro...";
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false
+        }
+      });
+
+      if (audioCtx.state === "suspended") {
+        await audioCtx.resume();
+      }
+
       const source = audioCtx.createMediaStreamSource(micStream);
       const analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.25;
       source.connect(analyser);
 
-      const data = new Uint8Array(analyser.frequencyBinCount);
+      const timeData = new Uint8Array(analyser.fftSize);
+      const freqData = new Uint8Array(analyser.frequencyBinCount);
       let blowFrames = 0;
 
-      function detectBlow() {
-        if (candlesBlown) return;
-        analyser.getByteFrequencyData(data);
-        let sum = 0;
-        for (let i = 0; i < data.length; i++) sum += data[i];
-        const avg = sum / data.length;
+      micStatus.textContent = "Đã bật micro! Vũ thổi trực tiếp vào điện thoại nhé.";
 
-        if (avg > 42) {
+      function detectBlow() {
+        if (candlesBlown) {
+          audioCtx.close().catch(() => {});
+          return;
+        }
+        analyser.getByteTimeDomainData(timeData);
+        analyser.getByteFrequencyData(freqData);
+
+        let sumSq = 0;
+        for (let i = 0; i < timeData.length; i++) {
+          const norm = (timeData[i] - 128) / 128;
+          sumSq += norm * norm;
+        }
+        const rms = Math.sqrt(sumSq / timeData.length);
+
+        let lowSum = 0;
+        const lowBins = Math.min(20, freqData.length);
+        for (let i = 0; i < lowBins; i++) lowSum += freqData[i];
+        const lowAvg = lowSum / lowBins;
+
+        if (rms > 0.065 || lowAvg > 55) {
           blowFrames++;
-          if (blowFrames >= 6) {
+          if (blowFrames >= 3) {
             audioCtx.close().catch(() => {});
             extinguishAllCandles();
             return;
@@ -430,7 +470,8 @@
 
       detectBlow();
     } catch {
-      micStatus.textContent = "Nếu điện thoại không mở được micro, Vũ bấm nút Thổi nến bên cạnh nhé.";
+      if (audioCtx) audioCtx.close().catch(() => {});
+      micStatus.textContent = "Trình duyệt chặn micro, Vũ mở bằng Safari/Chrome hoặc bấm nút Thổi nến nhé.";
     }
   });
 
