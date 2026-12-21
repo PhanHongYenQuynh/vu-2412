@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=5" />
+  <link rel="stylesheet" href="./style.css?v=7" />
 </head>
 <body>
   <!-- Ambient Background Layers -->
@@ -185,6 +185,20 @@
           <button id="save-pass-btn" class="btn-primary" type="button">Lưu vé về máy</button>
           <button id="accept-btn" class="btn-secondary" type="button">Giữ chỗ</button>
         </div>
+
+        <!-- RUBY ALBUM LISTENING ROOM -->
+        <section class="ruby-playlist" aria-label="Album Ruby theo tầng ý nghĩa">
+          <div class="edition-tag">RUBY · 15 TRACKS</div>
+          <h3 class="playlist-title">Album <span>Ruby</span> theo tầng ý nghĩa</h3>
+          <p class="playlist-sub">Chạm vào từng bài để nghe trực tiếp nhé.</p>
+          <div class="playlist-tabs" role="tablist">
+            <button class="tab-btn active" data-layer="love" type="button">Tình cảm</button>
+            <button class="tab-btn" data-layer="power" type="button">Bản lĩnh</button>
+            <button class="tab-btn" data-layer="soul" type="button">Nội tâm</button>
+            <button class="tab-btn" data-layer="all" type="button">Tất cả (15)</button>
+          </div>
+          <div id="track-list" class="track-list"></div>
+        </section>
       </div>
     </section>
   </main>
@@ -202,6 +216,6 @@
   </div>
 
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="./script.js?v=6"></script>
+  <script src="./script.js?v=7"></script>
 </body>
 </html>
