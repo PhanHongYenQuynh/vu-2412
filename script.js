@@ -89,49 +89,106 @@
     }
   });
 
-  /* ---------------- SNOWFALL CANVAS ---------------- */
-  const snowCanvas = document.getElementById("snow-canvas");
-  const snowCtx = snowCanvas.getContext("2d");
+  /* ---------------- RUBY VELVET BOKEH & CRYSTAL GLINTS ---------------- */
+  const ambientCanvas = document.getElementById("snow-canvas");
+  const ambientCtx = ambientCanvas.getContext("2d");
   const fxCanvas = document.getElementById("fx-canvas");
   const fxCtx = fxCanvas.getContext("2d");
-  let flakes = [];
+
+  let bokehOrbs = [];
+  let rubyGlints = [];
 
   function resizeCanvases() {
-    snowCanvas.width = window.innerWidth;
-    snowCanvas.height = window.innerHeight;
+    ambientCanvas.width = window.innerWidth;
+    ambientCanvas.height = window.innerHeight;
     fxCanvas.width = window.innerWidth;
     fxCanvas.height = window.innerHeight;
   }
 
-  function initSnow() {
-    flakes = Array.from({ length: 42 }, () => ({
-      x: Math.random() * snowCanvas.width,
-      y: Math.random() * snowCanvas.height,
-      r: Math.random() * 2 + 0.7,
-      speedY: Math.random() * 0.65 + 0.25,
-      speedX: Math.random() * 0.35 - 0.175,
-      alpha: Math.random() * 0.48 + 0.18
+  function initRubyAtmosphere() {
+    const w = ambientCanvas.width;
+    const h = ambientCanvas.height;
+    const orbCount = w < 600 ? 10 : 16;
+    const glintCount = w < 600 ? 16 : 26;
+
+    bokehOrbs = Array.from({ length: orbCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 75 + 32,
+      vy: -(Math.random() * 0.25 + 0.08),
+      vx: (Math.random() - 0.5) * 0.16,
+      hue: Math.random() > 0.25 ? "196, 18, 48" : "235, 80, 110",
+      alpha: Math.random() * 0.11 + 0.04,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    rubyGlints = Array.from({ length: glintCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      size: Math.random() * 5.5 + 2.5,
+      vy: -(Math.random() * 0.32 + 0.1),
+      vx: (Math.random() - 0.5) * 0.15,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.025 + 0.012,
+      color: Math.random() > 0.45 ? "255, 70, 105" : "245, 240, 244"
     }));
   }
 
-  function drawSnow() {
-    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    for (const f of flakes) {
-      f.y += f.speedY;
-      f.x += f.speedX;
-      if (f.y > snowCanvas.height) {
-        f.y = -5;
-        f.x = Math.random() * snowCanvas.width;
-      }
-      if (f.x > snowCanvas.width) f.x = 0;
-      if (f.x < 0) f.x = snowCanvas.width;
+  function drawFourPointStar(ctx, x, y, size, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = `rgba(${color}, ${alpha})`;
+    ctx.beginPath();
+    ctx.moveTo(0, -size);
+    ctx.quadraticCurveTo(0, 0, size * 0.45, 0);
+    ctx.quadraticCurveTo(0, 0, 0, size);
+    ctx.quadraticCurveTo(0, 0, -size * 0.45, 0);
+    ctx.quadraticCurveTo(0, 0, 0, -size);
+    ctx.fill();
+    ctx.restore();
+  }
 
-      snowCtx.beginPath();
-      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      snowCtx.fillStyle = `rgba(245, 240, 242, ${f.alpha})`;
-      snowCtx.fill();
+  function drawRubyAtmosphere() {
+    const w = ambientCanvas.width;
+    const h = ambientCanvas.height;
+    ambientCtx.clearRect(0, 0, w, h);
+
+    for (const o of bokehOrbs) {
+      o.y += o.vy;
+      o.x += o.vx;
+      o.phase += 0.008;
+      if (o.y < -o.r) {
+        o.y = h + o.r;
+        o.x = Math.random() * w;
+      }
+      const pulse = o.alpha * (0.75 + 0.25 * Math.sin(o.phase));
+      const grad = ambientCtx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+      grad.addColorStop(0, `rgba(${o.hue}, ${pulse})`);
+      grad.addColorStop(1, `rgba(${o.hue}, 0)`);
+      ambientCtx.fillStyle = grad;
+      ambientCtx.beginPath();
+      ambientCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+      ambientCtx.fill();
     }
-    requestAnimationFrame(drawSnow);
+
+    for (const g of rubyGlints) {
+      g.y += g.vy;
+      g.x += g.vx;
+      g.phase += g.speed;
+      if (g.y < -12) {
+        g.y = h + 12;
+        g.x = Math.random() * w;
+      }
+      if (g.x > w + 10) g.x = -10;
+      if (g.x < -10) g.x = w + 10;
+
+      const twinkle = Math.max(0, Math.sin(g.phase)) * 0.65;
+      if (twinkle > 0.05) {
+        drawFourPointStar(ambientCtx, g.x, g.y, g.size, g.color, twinkle);
+      }
+    }
+
+    requestAnimationFrame(drawRubyAtmosphere);
   }
 
   /* ---------------- FIREWORKS CANVAS ---------------- */
@@ -196,11 +253,11 @@
   }
 
   resizeCanvases();
-  initSnow();
-  drawSnow();
+  initRubyAtmosphere();
+  drawRubyAtmosphere();
   window.addEventListener("resize", () => {
     resizeCanvases();
-    initSnow();
+    initRubyAtmosphere();
   });
 
   /* ---------------- STEP 1: QUIZ ---------------- */
