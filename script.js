@@ -21,11 +21,24 @@
 
   const trackListEl = document.getElementById("track-list");
   const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+  const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
+  const playlistSubEl = document.getElementById("playlist-sub");
 
   const savePassBtn = document.getElementById("save-pass-btn");
   const acceptBtn = document.getElementById("accept-btn");
   const confirmModal = document.getElementById("confirm-modal");
   const closeModalBtn = document.getElementById("close-modal-btn");
+
+  const PLAYLIST_I18N = {
+    en: {
+      sub: "Tap any track to play.",
+      tabs: { love: "Romance", power: "Bold", soul: "Reflective", all: "All (15)" }
+    },
+    vi: {
+      sub: "Chạm vào từng bài để nghe trực tiếp nhé.",
+      tabs: { love: "Tình cảm", power: "Bản lĩnh", soul: "Nội tâm", all: "Tất cả (15)" }
+    }
+  };
 
   const RUBY_TRACKS = [
     // Romance
@@ -36,7 +49,8 @@
       videoId: "seARsMwjbEU",
       start: 14,
       layer: "love",
-      meaning: "Falling fast, all in, no brakes."
+      meaningEn: "Falling fast, all in, no brakes.",
+      meaningVi: "Thích là tiến tới, không tính toán."
     },
     {
       num: "13",
@@ -45,7 +59,8 @@
       videoId: "Ao2GsXHMD_4",
       start: 12,
       layer: "love",
-      meaning: "Late-night Seoul glow, moody and romantic."
+      meaningEn: "Late-night Seoul glow, moody and romantic.",
+      meaningVi: "Không khí Seoul về đêm, lãng mạn và chill."
     },
     {
       num: "03",
@@ -54,7 +69,8 @@
       videoId: "n-KlygYrXV8",
       start: 1,
       layer: "love",
-      meaning: "Fierce devotion, ready to stand by you."
+      meaningEn: "Fierce devotion, ready to stand by you.",
+      meaningVi: "Hết mình bảo vệ người mình chọn."
     },
     {
       num: "08",
@@ -63,7 +79,8 @@
       videoId: "23urWKmHS6o",
       start: 18,
       layer: "love",
-      meaning: "That dizzy pull you can't shake off."
+      meaningEn: "That dizzy pull you can't shake off.",
+      meaningVi: "Cảm giác nhớ nhung, khó dứt."
     },
     {
       num: "15",
@@ -72,7 +89,8 @@
       videoId: "hYKtqanSf98",
       start: 1,
       layer: "love",
-      meaning: "Warm nostalgia for a once-in-a-lifetime friend."
+      meaningEn: "Warm nostalgia for a once-in-a-lifetime friend.",
+      meaningVi: "Kỷ niệm với một người bạn rất thân."
     },
     // Bold
     {
@@ -82,7 +100,8 @@
       videoId: "JSFG-IE8n_c",
       start: 16,
       layer: "power",
-      meaning: "Unmatched energy, impossible to imitate."
+      meaningEn: "Unmatched energy, impossible to imitate.",
+      meaningVi: "Chất riêng độc bản, không đụng hàng."
     },
     {
       num: "07",
@@ -91,7 +110,8 @@
       videoId: "bB3-CUMERIU",
       start: 10,
       layer: "power",
-      meaning: "Self-love, confidence, and zero drama."
+      meaningEn: "Self-love, confidence, and zero drama.",
+      meaningVi: "Tự tin, yêu bản thân và không drama."
     },
     {
       num: "09",
@@ -100,7 +120,8 @@
       videoId: "cXmYNmQ4BuM",
       start: 14,
       layer: "power",
-      meaning: "Calm, unbothered, and grounded under pressure."
+      meaningEn: "Calm, unbothered, and grounded under pressure.",
+      meaningVi: "Điềm tĩnh, vững vàng trước mọi áp lực."
     },
     {
       num: "06",
@@ -109,7 +130,8 @@
       videoId: "eWAdpUyzCkI",
       start: 12,
       layer: "power",
-      meaning: "Fearless ambition, always doing it bigger."
+      meaningEn: "Fearless ambition, always doing it bigger.",
+      meaningVi: "Tự chủ, mạnh mẽ và làm gì cũng tới nơi."
     },
     {
       num: "05",
@@ -118,7 +140,8 @@
       videoId: "qzE9tNcUUss",
       start: 0,
       layer: "power",
-      meaning: "Owning the name, only going higher."
+      meaningEn: "Owning the name, only going higher.",
+      meaningVi: "Khẳng định tên tuổi, luôn tiến lên."
     },
     {
       num: "10",
@@ -127,7 +150,8 @@
       videoId: "PICpEtPHyZI",
       start: 0,
       layer: "power",
-      meaning: "Knowing your worth, effortlessly smooth."
+      meaningEn: "Knowing your worth, effortlessly smooth.",
+      meaningVi: "Biết rõ giá trị bản thân, sống tự tin."
     },
     // Reflective
     {
@@ -137,7 +161,8 @@
       videoId: "K-GE4h2Fbuw",
       start: 0,
       layer: "soul",
-      meaning: "Curtain up on the Ruby era."
+      meaningEn: "Curtain up on the Ruby era.",
+      meaningVi: "Nhạc dạo mở màn cho cả album Ruby."
     },
     {
       num: "14",
@@ -146,7 +171,8 @@
       videoId: "q5eAZCGXl5Y",
       start: 0,
       layer: "soul",
-      meaning: "Finding quiet peace beyond the spotlight."
+      meaningEn: "Finding quiet peace beyond the spotlight.",
+      meaningVi: "Tìm lại bình yên sau những áp lực."
     },
     {
       num: "12",
@@ -155,7 +181,8 @@
       videoId: "eyPN3aiIgOA",
       start: 0,
       layer: "soul",
-      meaning: "Dropping the façade, staying real."
+      meaningEn: "Dropping the façade, staying real.",
+      meaningVi: "Sống thật, bỏ đi lớp vỏ bọc hào nhoáng."
     },
     {
       num: "11",
@@ -164,12 +191,14 @@
       videoId: "8QEBbJa4Wcs",
       start: 0,
       layer: "soul",
-      meaning: "Tuning out the noise and judgment."
+      meaningEn: "Tuning out the noise and judgment.",
+      meaningVi: "Gạt bỏ ồn ào và những phán xét thừa thãi."
     }
   ];
 
   let currentTrackId = "seARsMwjbEU";
   let currentLayer = "love";
+  let currentLang = "en";
 
   let ytPlayer = null;
   let ytReady = false;
@@ -799,6 +828,7 @@
 
     tracks.forEach((track) => {
       const isPlaying = track.videoId === currentTrackId;
+      const meaningText = currentLang === "vi" ? track.meaningVi : track.meaningEn;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `track-item${isPlaying ? " playing" : ""}`;
@@ -806,7 +836,7 @@
         <span class="track-icon">${isPlaying ? "❚❚" : "▶"}</span>
         <span class="track-info">
           <span class="track-name">${track.title}</span>
-          <span class="track-meaning">${track.meaning}</span>
+          <span class="track-meaning">${meaningText}</span>
         </span>
         <span class="track-num">${track.num}</span>
       `;
@@ -823,6 +853,24 @@
       trackListEl.appendChild(btn);
     });
   }
+
+  function applyPlaylistLanguage(lang) {
+    currentLang = lang === "vi" ? "vi" : "en";
+    const dict = PLAYLIST_I18N[currentLang];
+    if (playlistSubEl) playlistSubEl.textContent = dict.sub;
+    tabButtons.forEach((b) => {
+      const key = b.dataset.layer;
+      if (dict.tabs[key]) b.textContent = dict.tabs[key];
+    });
+    langButtons.forEach((b) => b.classList.toggle("active", b.dataset.lang === currentLang));
+    renderPlaylist();
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyPlaylistLanguage(btn.dataset.lang);
+    });
+  });
 
   tabButtons.forEach((tab) => {
     tab.addEventListener("click", () => {
