@@ -17,11 +17,159 @@
 
   const musicToggle = document.getElementById("music-toggle");
   const musicBars = document.getElementById("music-bars");
+  const musicLabel = document.getElementById("music-label");
+
+  const trackListEl = document.getElementById("track-list");
+  const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
 
   const savePassBtn = document.getElementById("save-pass-btn");
   const acceptBtn = document.getElementById("accept-btn");
   const confirmModal = document.getElementById("confirm-modal");
   const closeModalBtn = document.getElementById("close-modal-btn");
+
+  const RUBY_TRACKS = [
+    // Tầng 1: Tình cảm & Rung động
+    {
+      num: "04",
+      title: "Handlebars (ft. Dua Lipa)",
+      shortTitle: "Handlebars",
+      videoId: "seARsMwjbEU",
+      start: 14,
+      layer: "love",
+      meaning: "Yêu hết mình và tự nhiên, không giữ kẽ hay tính toán."
+    },
+    {
+      num: "13",
+      title: "Seoul City",
+      shortTitle: "Seoul City",
+      videoId: "Ao2GsXHMD_4",
+      start: 0,
+      layer: "love",
+      meaning: "Không khí lãng mạn, mơ màng giữa ánh đèn Seoul về đêm."
+    },
+    {
+      num: "03",
+      title: "start a war",
+      shortTitle: "start a war",
+      videoId: "n-KlygYrXV8",
+      start: 0,
+      layer: "love",
+      meaning: "Sẵn sàng bảo vệ và đứng về phía người mình thương."
+    },
+    {
+      num: "08",
+      title: "Love Hangover (ft. Dominic Fike)",
+      shortTitle: "Love Hangover",
+      videoId: "23urWKmHS6o",
+      start: 0,
+      layer: "love",
+      meaning: "Cảm giác say tình đầy nhớ nhung và khó dứt."
+    },
+    {
+      num: "15",
+      title: "twin",
+      shortTitle: "twin",
+      videoId: "hYKtqanSf98",
+      start: 0,
+      layer: "love",
+      meaning: "Lời nhắn ấm áp dành cho một người tri kỷ luôn đặc biệt trong tim."
+    },
+    // Tầng 2: Bản lĩnh & Khí chất
+    {
+      num: "02",
+      title: "like JENNIE",
+      shortTitle: "like JENNIE",
+      videoId: "JSFG-IE8n_c",
+      start: 16,
+      layer: "power",
+      meaning: "Khẳng định bản sắc độc nhất, không thể sao chép."
+    },
+    {
+      num: "07",
+      title: "Mantra",
+      shortTitle: "Mantra",
+      videoId: "bB3-CUMERIU",
+      start: 0,
+      layer: "power",
+      meaning: "Lời nhắc yêu bản thân, tự tin tỏa sáng theo cách riêng."
+    },
+    {
+      num: "09",
+      title: "ZEN",
+      shortTitle: "ZEN",
+      videoId: "cXmYNmQ4BuM",
+      start: 0,
+      layer: "power",
+      meaning: "Giữ tâm thế điềm tĩnh và vững vàng trước mọi áp lực."
+    },
+    {
+      num: "06",
+      title: "ExtraL (ft. Doechii)",
+      shortTitle: "ExtraL",
+      videoId: "eWAdpUyzCkI",
+      start: 0,
+      layer: "power",
+      meaning: "Năng lượng tự chủ, luôn làm mọi thứ ở mức vượt trội."
+    },
+    {
+      num: "05",
+      title: "with the IE (way up)",
+      shortTitle: "with the IE",
+      videoId: "qzE9tNcUUss",
+      start: 0,
+      layer: "power",
+      meaning: "Tinh thần kiêu hãnh, không ngừng vươn lên đỉnh cao."
+    },
+    {
+      num: "10",
+      title: "Damn Right (ft. Childish Gambino & Kali Uchis)",
+      shortTitle: "Damn Right",
+      videoId: "PICpEtPHyZI",
+      start: 0,
+      layer: "power",
+      meaning: "Hiểu rõ giá trị bản thân và tự tin tận hưởng cuộc sống."
+    },
+    // Tầng 3: Nội tâm & Sâu lắng
+    {
+      num: "01",
+      title: "Intro : JANE with FKJ",
+      shortTitle: "Intro : JANE",
+      videoId: "K-GE4h2Fbuw",
+      start: 0,
+      layer: "soul",
+      meaning: "Khúc mở màn sân khấu, bước vào thế giới riêng của Jennie."
+    },
+    {
+      num: "14",
+      title: "Starlight",
+      shortTitle: "Starlight",
+      videoId: "q5eAZCGXl5Y",
+      start: 0,
+      layer: "soul",
+      meaning: "Tìm lại bình yên và ánh sáng dịu dàng sau những áp lực."
+    },
+    {
+      num: "12",
+      title: "Filter",
+      shortTitle: "Filter",
+      videoId: "eyPN3aiIgOA",
+      start: 0,
+      layer: "soul",
+      meaning: "Bỏ đi lớp vỏ hào nhoáng để sống thật với con người nguyên bản."
+    },
+    {
+      num: "11",
+      title: "F.T.S.",
+      shortTitle: "F.T.S.",
+      videoId: "8QEBbJa4Wcs",
+      start: 0,
+      layer: "soul",
+      meaning: "Thẳng thắn gạt bỏ ồn ào và những phán xét không cần thiết."
+    }
+  ];
+
+  let currentTrackId = "seARsMwjbEU";
+  let currentLayer = "love";
 
   let ytPlayer = null;
   let ytReady = false;
@@ -44,8 +192,6 @@
         mute: 1,
         start: TRACK_START_SEC,
         controls: 0,
-        loop: 1,
-        playlist: "seARsMwjbEU",
         playsinline: 1,
         modestbranding: 1
       },
@@ -65,12 +211,15 @@
             audioPlaying = true;
             musicToggle.classList.remove("hidden");
             musicBars.classList.add("playing");
-          } else if (
-            event.data === YT.PlayerState.PAUSED ||
-            event.data === YT.PlayerState.ENDED
-          ) {
+          } else if (event.data === YT.PlayerState.PAUSED) {
             audioPlaying = false;
             musicBars.classList.remove("playing");
+          } else if (event.data === YT.PlayerState.ENDED) {
+            // Auto-advance to next track in the current playlist view
+            const list = getFilteredTracks(currentLayer);
+            const idx = list.findIndex((t) => t.videoId === currentTrackId);
+            const nextTrack = list[(idx + 1) % list.length] || RUBY_TRACKS[0];
+            selectAndPlayTrack(nextTrack);
           }
         }
       }
@@ -613,6 +762,75 @@
     link.href = canvas.toDataURL("image/png");
     link.click();
   });
+
+  function getFilteredTracks(layer) {
+    if (layer === "all") {
+      return [...RUBY_TRACKS].sort((a, b) => Number(a.num) - Number(b.num));
+    }
+    return RUBY_TRACKS.filter((t) => t.layer === layer);
+  }
+
+  function selectAndPlayTrack(track) {
+    currentTrackId = track.videoId;
+    wantPlay = true;
+    musicToggle.classList.remove("hidden");
+    if (musicLabel) {
+      musicLabel.textContent = `${track.shortTitle} · JENNIE`;
+    }
+    if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+      ytPlayer.loadVideoById({
+        videoId: track.videoId,
+        startSeconds: track.start || 0
+      });
+      ytPlayer.unMute();
+      ytPlayer.setVolume(80);
+      audioPlaying = true;
+      musicBars.classList.add("playing");
+    }
+    renderPlaylist();
+  }
+
+  function renderPlaylist() {
+    if (!trackListEl) return;
+    const tracks = getFilteredTracks(currentLayer);
+    trackListEl.innerHTML = "";
+
+    tracks.forEach((track) => {
+      const isPlaying = track.videoId === currentTrackId;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `track-item${isPlaying ? " playing" : ""}`;
+      btn.innerHTML = `
+        <span class="track-icon">${isPlaying ? "❚❚" : "▶"}</span>
+        <span class="track-info">
+          <span class="track-name">${track.title}</span>
+          <span class="track-meaning">${track.meaning}</span>
+        </span>
+        <span class="track-num">${track.num}</span>
+      `;
+      btn.addEventListener("click", () => {
+        if (isPlaying && audioPlaying && ytPlayer) {
+          ytPlayer.pauseVideo();
+          audioPlaying = false;
+          musicBars.classList.remove("playing");
+          btn.querySelector(".track-icon").textContent = "▶";
+        } else {
+          selectAndPlayTrack(track);
+        }
+      });
+      trackListEl.appendChild(btn);
+    });
+  }
+
+  tabButtons.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      currentLayer = tab.dataset.layer || "love";
+      tabButtons.forEach((b) => b.classList.toggle("active", b === tab));
+      renderPlaylist();
+    });
+  });
+
+  renderPlaylist();
 
   acceptBtn.addEventListener("click", () => {
     launchCelebration();
