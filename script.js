@@ -31,14 +31,18 @@
   let micStream = null;
   let micRaf = null;
 
-  /* ---------------- OFFICIAL YOUTUBE AUDIO (like JENNIE) ---------------- */
+  /* ---------------- OFFICIAL YOUTUBE AUDIO (like JENNIE - Ruby) ---------------- */
+  const TRACK_START_SEC = 16;
+
   window.onYouTubeIframeAPIReady = function () {
     ytPlayer = new YT.Player("yt-player", {
       height: "1",
       width: "1",
       videoId: "JSFG-IE8n_c",
       playerVars: {
-        autoplay: 0,
+        autoplay: 1,
+        mute: 1,
+        start: TRACK_START_SEC,
         controls: 0,
         loop: 1,
         playlist: "JSFG-IE8n_c",
@@ -46,14 +50,18 @@
         modestbranding: 1
       },
       events: {
-        onReady: () => {
+        onReady: (e) => {
           ytReady = true;
+          // Pre-buffer silently so it plays immediately on first tap
+          e.target.mute();
+          e.target.seekTo(TRACK_START_SEC, true);
+          e.target.playVideo();
           if (wantPlay) {
             playJennieTrack();
           }
         },
         onStateChange: (event) => {
-          if (event.data === YT.PlayerState.PLAYING) {
+          if (event.data === YT.PlayerState.PLAYING && wantPlay) {
             audioPlaying = true;
             musicToggle.classList.remove("hidden");
             musicBars.classList.add("playing");
@@ -73,11 +81,25 @@
     wantPlay = true;
     musicToggle.classList.remove("hidden");
     if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
+      if (ytPlayer.getCurrentTime && ytPlayer.getCurrentTime() < TRACK_START_SEC) {
+        ytPlayer.seekTo(TRACK_START_SEC, true);
+      }
       ytPlayer.unMute();
-      ytPlayer.setVolume(75);
+      ytPlayer.setVolume(80);
       ytPlayer.playVideo();
+      audioPlaying = true;
+      musicBars.classList.add("playing");
     }
   }
+
+  // Unlock audio immediately on very first tap anywhere on screen
+  function unlockOnFirstTap() {
+    if (!wantPlay) {
+      playJennieTrack();
+    }
+    window.removeEventListener("pointerdown", unlockOnFirstTap);
+  }
+  window.addEventListener("pointerdown", unlockOnFirstTap, { passive: true });
 
   musicToggle.addEventListener("click", () => {
     if (!ytReady || !ytPlayer) return;
