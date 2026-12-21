@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>24.12 · RUBY EDITION · FOR VŨ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Official YouTube Audio Player (like JENNIE) -->
+  <div id="yt-player-wrap" class="yt-hidden" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Music Toggle -->
+  <button id="music-toggle" class="music-btn hidden" type="button" aria-label="Bật tắt nhạc">
+    <span class="music-bars" id="music-bars">
+      <i></i><i></i><i></i>
+    </span>
+    <span class="music-label" id="music-label">like JENNIE · JENNIE</span>
+  </button>
+
+  <main class="app-shell">
+    <!-- STEP 1: RUBY ACCESS GATE -->
+    <section id="step-1" class="step active" aria-label="Mở khóa">
+      <div class="ruby-card">
+        <div class="edition-tag">24.12 · RUBY EDITION</div>
+        <h1 class="hero-title">For <span>Vũ</span></h1>
+        <p class="hero-sub">
+          Một chút bất ngờ nhỏ cho ngày 24/12. Xác nhận nhanh để mở khóa.
+        </p>
+
+        <div class="quiz-box">
+          <p class="quiz-question">Album solo đầu tay năm 2025 của Jennie tên gì?</p>
+          <div class="quiz-options">
+            <button class="quiz-btn" data-answer="wrong" type="button">Sapphire</button>
+            <button class="quiz-btn" data-answer="correct" type="button">Ruby</button>
+            <button class="quiz-btn" data-answer="wrong" type="button">Emerald</button>
+          </div>
+          <p id="quiz-hint" class="quiz-hint" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: BLIND BOX -> RUBY CAKE -->
+    <section id="step-2" class="step" aria-label="Túi mù và bánh sinh nhật">
+      <!-- Phase 2A: Blind Box -->
+      <div id="blindbox-phase" class="phase active">
+        <div class="edition-tag">ACCESS GRANTED</div>
+        <h2 class="section-title">Blind Box <span>Secret 1/1</span></h2>
+        <p class="section-sub">Chạm để xé túi.</p>
+
+        <button id="blindbox-btn" class="blindbox" type="button" aria-label="Xé túi mù Secret 1/1">
+          <div class="blindbox-top">
+            <span class="tear-text">TEAR HERE · 24.12</span>
+          </div>
+          <div class="blindbox-body">
+            <div class="blindbox-foil"></div>
+            <div class="blindbox-badge">RUBY · 24.12</div>
+            <div class="blindbox-center">
+              <span class="secret-star">✦</span>
+              <span class="secret-title">SECRET</span>
+              <span class="secret-ratio">EDITION 1 / 1</span>
+            </div>
+            <div class="blindbox-footer">FOR VŨ</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Phase 2B: Ruby Editorial Cake -->
+      <div id="cake-phase" class="phase">
+        <div class="edition-tag">24.12 · MAKE A WISH</div>
+        <h2 class="section-title">Thổi nến <span>sinh nhật</span></h2>
+        <p id="cake-hint" class="section-sub">Thổi vào micro hoặc chạm nút bên dưới.</p>
+
+        <div class="cake-stage">
+          <div class="cake-photo-wrap">
+            <img src="./ruby-cake.jpg" alt="Ruby Edition Birthday Cake" class="cake-photo" />
+            <div class="candles" id="candles">
+              <div class="candle" data-candle="0">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+              <div class="candle tall" data-candle="1">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+              <div class="candle" data-candle="2">
+                <div class="flame"></div>
+                <div class="smoke"></div>
+                <div class="wick"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cake-actions">
+          <button id="mic-btn" class="btn-secondary" type="button">Bật micro để thổi</button>
+          <button id="blow-btn" class="btn-primary" type="button">Thổi nến</button>
+        </div>
+        <p id="mic-status" class="mic-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- STEP 3: WISH + VIP PASS -->
+    <section id="step-3" class="step" aria-label="Lời chúc và vé VIP">
+      <div class="reveal-wrap">
+        <div class="ruby-card wish-card">
+          <div class="edition-tag">HAPPY BIRTHDAY · 24.12</div>
+          <h2 class="wish-heading">Happy Birthday <span>Vũ</span></h2>
+          <p class="wish-text">
+            Chúc Vũ tuổi mới xinh đẹp, hạnh phúc, luôn đạt được những điều đang muốn, sắp muốn và sẽ muốn, thành công trọn vẹn và thật nhiều niềm vui.
+          </p>
+        </div>
+
+        <!-- VIP BOARDING PASS -->
+        <article class="vip-pass" aria-label="Vé VIP Bình Dương">
+          <div class="pass-shimmer"></div>
+          <div class="pass-header">
+            <div>
+              <span class="pass-brand">RUBY VIP PASS</span>
+              <span class="pass-serial">SECRET 1/1 · 24.12</span>
+            </div>
+            <span class="pass-badge">BDG PASS</span>
+          </div>
+
+          <div class="pass-route">
+            <div class="route-point">
+              <span class="route-code">CMU</span>
+              <span class="route-city">Cà Mau</span>
+            </div>
+            <div class="route-line">
+              <span class="route-dot"></span>
+              <span class="route-plane">✈</span>
+              <span class="route-dot"></span>
+            </div>
+            <div class="route-point right">
+              <span class="route-code">BDG</span>
+              <span class="route-city">Bình Dương</span>
+            </div>
+          </div>
+
+          <div class="pass-meta">
+            <div class="meta-item">
+              <span class="meta-label">HOLDER</span>
+              <span class="meta-value">VŨ</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">VALIDITY</span>
+              <span class="meta-value">NO EXPIRY</span>
+            </div>
+          </div>
+
+          <div class="pass-divider">
+            <span class="notch left"></span>
+            <span class="dash"></span>
+            <span class="notch right"></span>
+          </div>
+
+          <div class="pass-perks">
+            <span class="meta-label">TICKET NOTE</span>
+            <p>
+              01 kèo cà phê và dạo chơi tại Bình Dương. Dùng bất cứ khi nào Vũ có dịp ghé qua.
+            </p>
+          </div>
+
+          <div class="pass-barcode">
+            <div class="bars" aria-hidden="true"></div>
+            <span class="barcode-code">CMU-BDG-2412-RUBY-VU</span>
+          </div>
+        </article>
+
+        <div class="final-actions">
+          <button id="save-pass-btn" class="btn-primary" type="button">Lưu vé về máy</button>
+          <button id="accept-btn" class="btn-secondary" type="button">Giữ chỗ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-icon">✦</div>
+      <h3 id="modal-title">Đã lưu suất</h3>
+      <p>
+        Khi nào có dịp ghé Bình Dương nhớ nhắn trước để lên lịch nha.
+      </p>
+      <button id="close-modal-btn" class="btn-primary" type="button">OK</button>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
