@@ -28,7 +28,7 @@
   const closeModalBtn = document.getElementById("close-modal-btn");
 
   const RUBY_TRACKS = [
-    // Tầng 1: Tình cảm & Rung động
+    // Tầng 1: Tình cảm
     {
       num: "04",
       title: "Handlebars (ft. Dua Lipa)",
@@ -36,7 +36,7 @@
       videoId: "seARsMwjbEU",
       start: 14,
       layer: "love",
-      meaning: "Yêu hết mình và tự nhiên, không giữ kẽ hay tính toán."
+      meaning: "Thích là tiến tới, không tính toán."
     },
     {
       num: "13",
@@ -45,7 +45,7 @@
       videoId: "Ao2GsXHMD_4",
       start: 0,
       layer: "love",
-      meaning: "Không khí lãng mạn, mơ màng giữa ánh đèn Seoul về đêm."
+      meaning: "Không khí Seoul về đêm, lãng mạn và chill."
     },
     {
       num: "03",
@@ -54,7 +54,7 @@
       videoId: "n-KlygYrXV8",
       start: 0,
       layer: "love",
-      meaning: "Sẵn sàng bảo vệ và đứng về phía người mình thương."
+      meaning: "Hết mình bảo vệ người mình chọn."
     },
     {
       num: "08",
@@ -63,7 +63,7 @@
       videoId: "23urWKmHS6o",
       start: 0,
       layer: "love",
-      meaning: "Cảm giác say tình đầy nhớ nhung và khó dứt."
+      meaning: "Cảm giác nhớ nhung, khó dứt."
     },
     {
       num: "15",
@@ -72,9 +72,9 @@
       videoId: "hYKtqanSf98",
       start: 0,
       layer: "love",
-      meaning: "Lời nhắn ấm áp dành cho một người tri kỷ luôn đặc biệt trong tim."
+      meaning: "Kỷ niệm với một người bạn rất thân."
     },
-    // Tầng 2: Bản lĩnh & Khí chất
+    // Tầng 2: Bản lĩnh
     {
       num: "02",
       title: "like JENNIE",
@@ -82,7 +82,7 @@
       videoId: "JSFG-IE8n_c",
       start: 16,
       layer: "power",
-      meaning: "Khẳng định bản sắc độc nhất, không thể sao chép."
+      meaning: "Chất riêng độc bản, không đụng hàng."
     },
     {
       num: "07",
@@ -91,7 +91,7 @@
       videoId: "bB3-CUMERIU",
       start: 0,
       layer: "power",
-      meaning: "Lời nhắc yêu bản thân, tự tin tỏa sáng theo cách riêng."
+      meaning: "Tự tin, yêu bản thân và không drama."
     },
     {
       num: "09",
@@ -100,7 +100,7 @@
       videoId: "cXmYNmQ4BuM",
       start: 0,
       layer: "power",
-      meaning: "Giữ tâm thế điềm tĩnh và vững vàng trước mọi áp lực."
+      meaning: "Điềm tĩnh, vững vàng trước mọi áp lực."
     },
     {
       num: "06",
@@ -109,7 +109,7 @@
       videoId: "eWAdpUyzCkI",
       start: 0,
       layer: "power",
-      meaning: "Năng lượng tự chủ, luôn làm mọi thứ ở mức vượt trội."
+      meaning: "Tự chủ, mạnh mẽ và làm gì cũng tới nơi."
     },
     {
       num: "05",
@@ -118,7 +118,7 @@
       videoId: "qzE9tNcUUss",
       start: 0,
       layer: "power",
-      meaning: "Tinh thần kiêu hãnh, không ngừng vươn lên đỉnh cao."
+      meaning: "Khẳng định tên tuổi, luôn tiến lên."
     },
     {
       num: "10",
@@ -127,9 +127,9 @@
       videoId: "PICpEtPHyZI",
       start: 0,
       layer: "power",
-      meaning: "Hiểu rõ giá trị bản thân và tự tin tận hưởng cuộc sống."
+      meaning: "Biết rõ giá trị bản thân, sống tự tin."
     },
-    // Tầng 3: Nội tâm & Sâu lắng
+    // Tầng 3: Nội tâm
     {
       num: "01",
       title: "Intro : JANE with FKJ",
@@ -137,7 +137,7 @@
       videoId: "K-GE4h2Fbuw",
       start: 0,
       layer: "soul",
-      meaning: "Khúc mở màn sân khấu, bước vào thế giới riêng của Jennie."
+      meaning: "Nhạc dạo mở màn cho cả album Ruby."
     },
     {
       num: "14",
@@ -146,7 +146,7 @@
       videoId: "q5eAZCGXl5Y",
       start: 0,
       layer: "soul",
-      meaning: "Tìm lại bình yên và ánh sáng dịu dàng sau những áp lực."
+      meaning: "Tìm lại bình yên sau những áp lực."
     },
     {
       num: "12",
@@ -155,7 +155,7 @@
       videoId: "eyPN3aiIgOA",
       start: 0,
       layer: "soul",
-      meaning: "Bỏ đi lớp vỏ hào nhoáng để sống thật với con người nguyên bản."
+      meaning: "Sống thật, bỏ đi lớp vỏ bọc hào nhoáng."
     },
     {
       num: "11",
@@ -164,7 +164,7 @@
       videoId: "8QEBbJa4Wcs",
       start: 0,
       layer: "soul",
-      meaning: "Thẳng thắn gạt bỏ ồn ào và những phán xét không cần thiết."
+      meaning: "Gạt bỏ ồn ào và những phán xét thừa thãi."
     }
   ];
 
