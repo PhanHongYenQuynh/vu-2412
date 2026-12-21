@@ -28,7 +28,7 @@
   const closeModalBtn = document.getElementById("close-modal-btn");
 
   const RUBY_TRACKS = [
-    // Tầng 1: Tình cảm
+    // Romance
     {
       num: "04",
       title: "Handlebars (ft. Dua Lipa)",
@@ -36,7 +36,7 @@
       videoId: "seARsMwjbEU",
       start: 14,
       layer: "love",
-      meaning: "Thích là tiến tới, không tính toán."
+      meaning: "Falling fast, all in, no brakes."
     },
     {
       num: "13",
@@ -45,7 +45,7 @@
       videoId: "Ao2GsXHMD_4",
       start: 12,
       layer: "love",
-      meaning: "Không khí Seoul về đêm, lãng mạn và chill."
+      meaning: "Late-night Seoul glow, moody and romantic."
     },
     {
       num: "03",
@@ -54,7 +54,7 @@
       videoId: "n-KlygYrXV8",
       start: 1,
       layer: "love",
-      meaning: "Hết mình bảo vệ người mình chọn."
+      meaning: "Fierce devotion, ready to stand by you."
     },
     {
       num: "08",
@@ -63,7 +63,7 @@
       videoId: "23urWKmHS6o",
       start: 18,
       layer: "love",
-      meaning: "Cảm giác nhớ nhung, khó dứt."
+      meaning: "That dizzy pull you can't shake off."
     },
     {
       num: "15",
@@ -72,9 +72,9 @@
       videoId: "hYKtqanSf98",
       start: 1,
       layer: "love",
-      meaning: "Kỷ niệm với một người bạn rất thân."
+      meaning: "Warm nostalgia for a once-in-a-lifetime friend."
     },
-    // Tầng 2: Bản lĩnh
+    // Bold
     {
       num: "02",
       title: "like JENNIE",
@@ -82,7 +82,7 @@
       videoId: "JSFG-IE8n_c",
       start: 16,
       layer: "power",
-      meaning: "Chất riêng độc bản, không đụng hàng."
+      meaning: "Unmatched energy, impossible to imitate."
     },
     {
       num: "07",
@@ -91,7 +91,7 @@
       videoId: "bB3-CUMERIU",
       start: 10,
       layer: "power",
-      meaning: "Tự tin, yêu bản thân và không drama."
+      meaning: "Self-love, confidence, and zero drama."
     },
     {
       num: "09",
@@ -100,7 +100,7 @@
       videoId: "cXmYNmQ4BuM",
       start: 14,
       layer: "power",
-      meaning: "Điềm tĩnh, vững vàng trước mọi áp lực."
+      meaning: "Calm, unbothered, and grounded under pressure."
     },
     {
       num: "06",
@@ -109,7 +109,7 @@
       videoId: "eWAdpUyzCkI",
       start: 12,
       layer: "power",
-      meaning: "Tự chủ, mạnh mẽ và làm gì cũng tới nơi."
+      meaning: "Fearless ambition, always doing it bigger."
     },
     {
       num: "05",
@@ -118,7 +118,7 @@
       videoId: "qzE9tNcUUss",
       start: 0,
       layer: "power",
-      meaning: "Khẳng định tên tuổi, luôn tiến lên."
+      meaning: "Owning the name, only going higher."
     },
     {
       num: "10",
@@ -127,9 +127,9 @@
       videoId: "PICpEtPHyZI",
       start: 0,
       layer: "power",
-      meaning: "Biết rõ giá trị bản thân, sống tự tin."
+      meaning: "Knowing your worth, effortlessly smooth."
     },
-    // Tầng 3: Nội tâm
+    // Reflective
     {
       num: "01",
       title: "Intro : JANE with FKJ",
@@ -137,7 +137,7 @@
       videoId: "K-GE4h2Fbuw",
       start: 0,
       layer: "soul",
-      meaning: "Nhạc dạo mở màn cho cả album Ruby."
+      meaning: "Curtain up on the Ruby era."
     },
     {
       num: "14",
@@ -146,7 +146,7 @@
       videoId: "q5eAZCGXl5Y",
       start: 0,
       layer: "soul",
-      meaning: "Tìm lại bình yên sau những áp lực."
+      meaning: "Finding quiet peace beyond the spotlight."
     },
     {
       num: "12",
@@ -155,7 +155,7 @@
       videoId: "eyPN3aiIgOA",
       start: 0,
       layer: "soul",
-      meaning: "Sống thật, bỏ đi lớp vỏ bọc hào nhoáng."
+      meaning: "Dropping the façade, staying real."
     },
     {
       num: "11",
@@ -164,7 +164,7 @@
       videoId: "8QEBbJa4Wcs",
       start: 0,
       layer: "soul",
-      meaning: "Gạt bỏ ồn ào và những phán xét thừa thãi."
+      meaning: "Tuning out the noise and judgment."
     }
   ];
 
