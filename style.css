@@ -22,6 +22,7 @@
 }
 
 html, body {
+  color-scheme: dark;
   min-height: 100%;
   width: 100%;
   background: #070607;
@@ -914,7 +915,26 @@ html, body {
   max-height: 360px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding-right: 2px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(230, 28, 66, 0.45) transparent;
+}
+
+.track-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.track-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.track-list::-webkit-scrollbar-thumb {
+  background: rgba(230, 28, 66, 0.45);
+  border-radius: 999px;
+}
+
+.track-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 28, 66, 0.75);
 }
 
 .track-item {
