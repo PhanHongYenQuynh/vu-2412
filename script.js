@@ -43,7 +43,7 @@
       title: "Seoul City",
       shortTitle: "Seoul City",
       videoId: "Ao2GsXHMD_4",
-      start: 0,
+      start: 12,
       layer: "love",
       meaning: "Không khí Seoul về đêm, lãng mạn và chill."
     },
@@ -52,7 +52,7 @@
       title: "start a war",
       shortTitle: "start a war",
       videoId: "n-KlygYrXV8",
-      start: 0,
+      start: 1,
       layer: "love",
       meaning: "Hết mình bảo vệ người mình chọn."
     },
@@ -61,7 +61,7 @@
       title: "Love Hangover (ft. Dominic Fike)",
       shortTitle: "Love Hangover",
       videoId: "23urWKmHS6o",
-      start: 0,
+      start: 18,
       layer: "love",
       meaning: "Cảm giác nhớ nhung, khó dứt."
     },
@@ -70,7 +70,7 @@
       title: "twin",
       shortTitle: "twin",
       videoId: "hYKtqanSf98",
-      start: 0,
+      start: 1,
       layer: "love",
       meaning: "Kỷ niệm với một người bạn rất thân."
     },
@@ -89,7 +89,7 @@
       title: "Mantra",
       shortTitle: "Mantra",
       videoId: "bB3-CUMERIU",
-      start: 0,
+      start: 10,
       layer: "power",
       meaning: "Tự tin, yêu bản thân và không drama."
     },
@@ -98,7 +98,7 @@
       title: "ZEN",
       shortTitle: "ZEN",
       videoId: "cXmYNmQ4BuM",
-      start: 0,
+      start: 14,
       layer: "power",
       meaning: "Điềm tĩnh, vững vàng trước mọi áp lực."
     },
@@ -107,7 +107,7 @@
       title: "ExtraL (ft. Doechii)",
       shortTitle: "ExtraL",
       videoId: "eWAdpUyzCkI",
-      start: 0,
+      start: 12,
       layer: "power",
       meaning: "Tự chủ, mạnh mẽ và làm gì cũng tới nơi."
     },
@@ -780,10 +780,12 @@
     if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
       ytPlayer.loadVideoById({
         videoId: track.videoId,
-        startSeconds: track.start || 0
+        startSeconds: track.start || 0,
+        suggestedQuality: "small"
       });
       ytPlayer.unMute();
       ytPlayer.setVolume(80);
+      ytPlayer.playVideo();
       audioPlaying = true;
       musicBars.classList.add("playing");
     }
