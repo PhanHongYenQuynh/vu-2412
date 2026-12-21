@@ -490,7 +490,7 @@
 
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 34px sans-serif";
-    ctx.fillText("VŨ", 80, 492);
+    ctx.fillText("нᴀvuxiv aka Hạ Vũ", 80, 492);
     ctx.fillText("NO EXPIRY", 480, 492);
 
     // Tear divider
