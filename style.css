@@ -146,7 +146,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: max(62px, calc(env(safe-area-inset-top) + 46px)) 16px max(34px, env(safe-area-inset-bottom));
+  padding: max(54px, calc(env(safe-area-inset-top) + 40px)) 16px max(24px, env(safe-area-inset-bottom));
 }
 
 .step {
@@ -244,7 +244,7 @@ html, body {
 .section-sub {
   font-size: 14px;
   color: var(--text-muted);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 /* Step 1 Quiz */
@@ -433,11 +433,11 @@ html, body {
   opacity: 0;
 }
 
-/* Step 2B: Frameless, Seamless, Large Ruby Cake */
+/* Step 2B: Frameless, Seamless, Large Ruby Cake (fits 1 phone screen without scroll) */
 .cake-stage {
   position: relative;
-  width: min(94vw, 520px);
-  margin: -14px auto 4px;
+  width: min(86vw, 45dvh, 480px);
+  margin: -6px auto 6px;
   background: transparent;
   border: none;
   border-radius: 0;
