@@ -511,7 +511,7 @@
     ctx.font = "400 30px sans-serif";
     wrapCanvasText(
       ctx,
-      "01 kèo cà phê và dạo chơi tại Bình Dương. Dùng bất cứ khi nào Vũ có dịp ghé qua.",
+      "Vé VIP hẹn một ngày gặp nhau tại Bình Dương. Hiệu lực bất cứ khi nào Vũ rảnh.",
       80,
       688,
       740,
