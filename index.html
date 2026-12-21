@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=10" />
+  <link rel="stylesheet" href="./style.css?v=12" />
 </head>
 <body>
   <!-- Ambient Background Layers -->
@@ -188,9 +188,15 @@
 
         <!-- RUBY ALBUM LISTENING ROOM -->
         <section class="ruby-playlist" aria-label="Ruby Playlist">
-          <div class="edition-tag">RUBY · 15 TRACKS</div>
+          <div class="playlist-top-row">
+            <div class="edition-tag">RUBY · 15 TRACKS</div>
+            <div class="lang-toggle" role="group" aria-label="Ngôn ngữ">
+              <button class="lang-btn active" data-lang="en" type="button">EN</button>
+              <button class="lang-btn" data-lang="vi" type="button">VI</button>
+            </div>
+          </div>
           <h3 class="playlist-title"><span>Ruby</span> Playlist</h3>
-          <p class="playlist-sub">Tap any track to play.</p>
+          <p id="playlist-sub" class="playlist-sub">Tap any track to play.</p>
           <div class="playlist-tabs" role="tablist">
             <button class="tab-btn active" data-layer="love" type="button">Romance</button>
             <button class="tab-btn" data-layer="power" type="button">Bold</button>
@@ -216,6 +222,6 @@
   </div>
 
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="./script.js?v=11"></script>
+  <script src="./script.js?v=12"></script>
 </body>
 </html>
